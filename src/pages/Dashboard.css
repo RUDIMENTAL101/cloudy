@@ -1,0 +1,188 @@
+.dashboard {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  min-height: calc(100vh - 200px);
+}
+
+.dashboard__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dashboard__breadcrumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dashboard__crumb {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  color: var(--cyan-700);
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.dashboard__crumb:hover { background: var(--cyan-100); }
+.dashboard__crumb-sep { color: var(--text-muted); }
+
+.dashboard__actions { display: flex; gap: 10px; }
+
+.dashboard__new-folder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--cyan-700);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+}
+.dashboard__new-folder:hover { background: var(--cyan-100); }
+
+.upload-btn-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.upload-btn-input {
+  display: none;
+}
+
+.upload-btn {
+  background: var(--cyan-500);
+  color: white;
+  border: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+}
+.upload-btn:hover:not(:disabled) {
+  background: var(--cyan-700);
+  transform: translateY(-1px);
+}
+.upload-btn:disabled { opacity: 0.75; cursor: progress; }
+
+.upload-btn-status {
+  font-size: 0.82rem;
+  color: var(--cyan-700);
+  background: var(--cyan-100);
+  padding: 6px 10px;
+  border-radius: 999px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard__folder-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dashboard__folder-form input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  flex: 1;
+  max-width: 260px;
+}
+.dashboard__folder-form button {
+  background: var(--cyan-700);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 18px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.dashboard__empty {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.dashboard__empty p { margin: 0 0 6px; font-weight: 600; color: var(--cyan-700); font-size: 1.05rem; }
+.dashboard__empty span { font-size: 0.9rem; }
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.item-card:hover { box-shadow: var(--shadow-hover); border-color: var(--cyan-200); }
+
+.item-card__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+}
+
+.item-card__info { display: flex; flex-direction: column; min-width: 0; }
+.item-card__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--cyan-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-card__meta { font-size: 0.78rem; color: var(--text-muted); }
+
+.item-card__rename {
+  border: 1px solid var(--cyan-400);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.item-card__actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.item-card:hover .item-card__actions,
+.item-card:focus-within .item-card__actions { opacity: 1; }
+
+.item-card__actions button,
+.item-card__actions a {
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  padding: 6px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.item-card__actions button:hover,
+.item-card__actions a:hover { background: var(--cyan-100); color: var(--cyan-700); }
