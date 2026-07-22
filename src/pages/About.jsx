@@ -8,8 +8,9 @@ export default function About() {
       <p className="about__lead">
         Cloudy is a lightweight cloud storage and file management platform
         built for people who want their files organized without extra
-        overhead. Our platform is built to make storing, organizing, and accessing your digital files simple, secure, and convenient. Whether you're saving personal documents, work projects, photos, or presentations, Cloudy provides a reliable space where your files are protected and available whenever you need them.
-Designed with ease of use in mind, it allows users to manage their files effortlessly through an intuitive interface.
+        overhead. Our platform is built to make storing, organizing, and accessing your digital files simple, secure, and convenient. 
+        Whether you're saving personal documents, work projects, photos, or presentations, Cloudy provides a reliable space where your files are protected and available whenever you need them.
+        Designed with ease of use in mind, it allows users to manage their files effortlessly through an intuitive interface.
       </p>
 
       <div className="about__grid">
